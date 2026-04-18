@@ -1,92 +1,108 @@
-# Perguntas de Negócio
+# Perguntas de Negocio
 
-## Perguntas centrais que o projeto responde
-
-### 1. Quais são os clientes com maior prioridade geral?
+## 1. Quais clientes tem maior score geral?
 
 Por que importa:
 
-Ajuda a gestão de carteira a saber quem merece atenção imediata por relevância combinada de valor, oportunidade e baixo risco.
+Ajuda a carteira a identificar quem combina valor, boa oportunidade e risco controlado.
+
+Onde responder:
+
+- `sql/06_consultas_estrategicas.sql`
+- `sql/07_views_finais.sql`
+
+## 2. Quais clientes devem ser priorizados pela equipe comercial?
+
+Por que importa:
+
+Nem todo cliente com bom score geral e prioridade comercial alta. Essa leitura precisa considerar recomendacao de acao e segmento.
+
+Onde responder:
+
+- `sql/06_consultas_estrategicas.sql`
+- `sql/07_views_finais.sql`
+
+## 3. Quais clientes tem alto valor e baixo risco?
+
+Por que importa:
+
+Mostra a base que merece gestao relacional mais sofisticada e menor pressao de retencao.
 
 Onde responder:
 
 - `sql/06_consultas_estrategicas.sql`
 
-### 2. Quem apresenta maior risco de evasão?
+## 4. Quais clientes concentram maior risco de evasao?
 
 Por que importa:
 
-Permite ação preventiva antes da perda de receita ou do esfriamento completo da relação.
+Permite acao preventiva antes de perda definitiva de relacionamento.
 
 Onde responder:
 
 - `sql/06_consultas_estrategicas.sql`
-- `sql/07_relatorio_final.sql`
+- `sql/08_relatorio_final.sql`
 
-### 3. Quais clientes deveriam receber oferta de upgrade?
-
-Por que importa:
-
-Identifica clientes cujo comportamento já superou o padrão da categoria atual.
-
-Onde responder:
-
-- `sql/06_consultas_estrategicas.sql`
-
-### 4. Quais clientes premium estão subutilizando o produto?
+## 5. Quais clientes premium estao subutilizando o produto?
 
 Por que importa:
 
-Mostra onde existe espaço para ativação de valor sem depender de aquisição de novos clientes.
+Esse grupo pode gerar valor adicional por ativacao de uso, sem depender de aquisicao de novos clientes.
 
 Onde responder:
 
 - `sql/06_consultas_estrategicas.sql`
 
-### 5. Quais categorias de cartão concentram mais valor?
+## 6. Quais clientes tem potencial de upgrade?
 
 Por que importa:
 
-Ajuda a entender em quais categorias a carteira está mais concentrada e qual o retorno médio por grupo.
-
-Onde responder:
-
-- `sql/03_consultas_exploratorias.sql`
-- `sql/06_consultas_estrategicas.sql`
-
-### 6. Quais perfis merecem contato prioritário?
-
-Por que importa:
-
-A operação comercial não consegue agir sobre toda a base ao mesmo tempo. Essa leitura ajuda a ordenar esforço.
-
-Onde responder:
-
-- `sql/06_consultas_estrategicas.sql`
-- `sql/07_relatorio_final.sql`
-
-### 7. Como a carteira se distribui entre valor, risco e oportunidade?
-
-Por que importa:
-
-Oferece visão executiva da base e mostra se a carteira está saudável ou pressionada.
-
-Onde responder:
-
-- `sql/07_relatorio_final.sql`
-
-### 8. Quais padrões comportamentais sugerem oportunidade comercial?
-
-Por que importa:
-
-Traduz dados transacionais em hipóteses acionáveis para CRM e inteligência comercial.
+Ajuda a separar upgrade defensavel de tentativas comerciais genericas.
 
 Onde responder:
 
 - `sql/06_consultas_estrategicas.sql`
 
-## Leituras complementares
+## 7. Quais regioes concentram clientes estrategicos?
 
-- clientes com muito valor e baixa fricção tendem a exigir gestão relacional, não apenas campanha
-- clientes premium subutilizados pedem ativação, não necessariamente aumento de limite
-- clientes em risco devem ser lidos antes de qualquer tentativa de upsell
+Por que importa:
+
+Apoia planejamento comercial, distribuicao de carteira e definicao de foco regional.
+
+Onde responder:
+
+- `sql/06_consultas_estrategicas.sql`
+- `sql/08_relatorio_final.sql`
+
+## 8. Quais perfis combinam alto limite e baixa utilizacao?
+
+Por que importa:
+
+Ajuda a identificar contas ociosas, premium subutilizado e oportunidades de ativacao.
+
+Onde responder:
+
+- `sql/06_consultas_estrategicas.sql`
+
+## 9. Como a carteira se distribui por segmento calculado?
+
+Por que importa:
+
+Mostra o equilibrio entre retencao, manutencao e crescimento.
+
+Onde responder:
+
+- `sql/07_views_finais.sql`
+- `sql/08_relatorio_final.sql`
+
+## 10. Quao coerente esta o segmento final versus o segmento base simulado?
+
+Por que importa:
+
+Ajuda a validar se o motor do projeto esta razoavelmente alinhado com os sinais do dataset, sem abrir mao da logica propria.
+
+Onde responder:
+
+- `sql/06_consultas_estrategicas.sql`
+- `sql/07_views_finais.sql`
+- `sql/08_relatorio_final.sql`

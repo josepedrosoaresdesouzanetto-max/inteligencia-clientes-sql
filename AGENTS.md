@@ -1,28 +1,32 @@
 # AGENTS.md
 
-## Objetivo do repositorio
+## Base oficial
 
-Manter um projeto de SQL analitico com cara de caso real de negocio, priorizando clareza, consistencia e rigor logico.
+- toda nova logica deve assumir `dados/base_inteligencia_clientes_empresarial_1000.csv` como fonte oficial
+- referencias antigas a `clientes.csv` nao devem voltar para o projeto
 
-## Padroes obrigatorios
+## Padrao de SQL
 
-- escrever SQL legivel, com quebra de linhas clara e alias consistentes
-- nomear tabelas, views, colunas e arquivos de forma descritiva e padronizada
-- separar base, regras de negocio, score e consultas em camadas distintas
-- documentar qualquer ajuste de logica que altere a interpretacao de risco ou oportunidade
-- preferir regras explicitas a atalhos pouco transparentes
-- evitar inflar a complexidade sem ganho analitico real
+- usar SQL legivel, com CTEs nomeadas pelo papel analitico
+- manter alias curtos e semanticos
+- separar base, regras, score, views finais e consultas em arquivos distintos
+- explicitar precedencia de segmentos e thresholds de negocio
 
-## Qualidade esperada
+## Nomeacao
 
-- coerencia entre dados, regra e output final
-- comentarios curtos e uteis quando a leitura nao for obvia
-- README e docs sempre atualizados com a logica vigente
-- consultas pensadas para uso por negocio, nao apenas para demonstracao tecnica
+- nomes de arquivos numerados devem refletir a ordem de execucao
+- tabelas e views devem usar nomes descritivos e consistentes
+- colunas derivadas do projeto devem se distinguir de sinais nativos da base quando houver ambiguidade
 
-## Antes de concluir mudancas
+## Documentacao
 
-- revisar se a segmentacao continua defensavel
-- revisar se os nomes dos arquivos ainda fazem sentido
-- revisar se o SQL permanece consistente em estilo e indentacao
-- revisar se a documentacao explica a intencao analitica sem exagero
+- README e docs devem refletir a logica vigente
+- qualquer mudanca de score, regra ou segmento precisa atualizar a explicacao tecnica correspondente
+- documentar quando uma coluna for usada como benchmark, feature auxiliar ou output final
+
+## Validacao antes de concluir
+
+- revisar coerencia entre CSV, tabela base, views e consultas
+- validar se score e segmento continuam defensaveis
+- procurar referencias antigas a categorias, colunas ou arquivos obsoletos
+- checar se a documentacao explica a intencao analitica sem inflar a complexidade

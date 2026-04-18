@@ -1,13 +1,14 @@
 -- 03_consultas_exploratorias.sql
--- Leitura inicial da base antes da camada de score.
+-- Leitura inicial da base oficial antes da modelagem de score.
 
 -- 1. Panorama geral da carteira.
 SELECT
     COUNT(*) AS total_clientes,
     ROUND(AVG(valor_transacoes_12m), 2) AS valor_medio_transacionado_12m,
     ROUND(AVG(qtd_transacoes_12m), 2) AS media_transacoes_12m,
-    ROUND(AVG(100.0 * limite_consumido / NULLIF(limite_credito, 0)), 2) AS media_utilizacao_limite_pct,
-    ROUND(AVG(inatividade_12m), 2) AS media_inatividade_12m
+    ROUND(AVG(percentual_utilizacao_limite), 2) AS media_utilizacao_limite_pct,
+    ROUND(AVG(score_relacionamento), 2) AS score_relacionamento_base_medio,
+    ROUND(AVG(dias_desde_ultima_transacao), 2) AS media_dias_desde_ultima_transacao
 FROM clientes;
 
 -- 2. Distribuicao por categoria de cartao.
@@ -16,64 +17,64 @@ SELECT
     COUNT(*) AS total_clientes,
     ROUND(SUM(valor_transacoes_12m), 2) AS valor_total_12m,
     ROUND(AVG(valor_transacoes_12m), 2) AS valor_medio_12m,
-    ROUND(AVG(100.0 * limite_consumido / NULLIF(limite_credito, 0)), 2) AS utilizacao_media_pct
+    ROUND(AVG(percentual_utilizacao_limite), 2) AS utilizacao_media_pct,
+    ROUND(AVG(score_relacionamento), 2) AS score_relacionamento_base_medio
 FROM clientes
 GROUP BY categoria_cartao
 ORDER BY valor_total_12m DESC;
 
--- 3. Faixas salariais com maior concentracao de valor.
+-- 3. Distribuicao regional da carteira.
 SELECT
-    faixa_salarial,
+    regiao,
     COUNT(*) AS total_clientes,
     ROUND(SUM(valor_transacoes_12m), 2) AS valor_total_12m,
-    ROUND(AVG(valor_transacoes_12m), 2) AS valor_medio_12m
+    ROUND(AVG(score_relacionamento), 2) AS score_relacionamento_base_medio,
+    ROUND(AVG(dias_desde_ultima_transacao), 2) AS media_dias_sem_transacao
 FROM clientes
-GROUP BY faixa_salarial
+GROUP BY regiao
 ORDER BY valor_total_12m DESC;
 
--- 4. Clientes de maior volume transacionado.
+-- 4. Cruzamento entre risco nativo e segmento base simulado.
 SELECT
-    id_cliente,
-    nome_cliente,
-    categoria_cartao,
-    valor_transacoes_12m,
-    qtd_transacoes_12m,
-    meses_como_cliente
-FROM clientes
-ORDER BY valor_transacoes_12m DESC
-LIMIT 10;
-
--- 5. Perfis com mais contatos e menor movimento.
-SELECT
-    id_cliente,
-    nome_cliente,
-    categoria_cartao,
-    valor_transacoes_12m,
-    qtd_transacoes_12m,
-    inatividade_12m,
-    contatos_12m
-FROM clientes
-WHERE contatos_12m >= 4
-ORDER BY inatividade_12m DESC, valor_transacoes_12m ASC;
-
--- 6. Utilizacao media do limite por categoria e maturidade.
-SELECT
-    categoria_cartao,
-    CASE
-        WHEN meses_como_cliente >= 60 THEN 'Relacionamento consolidado'
-        WHEN meses_como_cliente >= 36 THEN 'Relacionamento maduro'
-        WHEN meses_como_cliente >= 18 THEN 'Relacionamento em desenvolvimento'
-        ELSE 'Relacionamento recente'
-    END AS faixa_relacionamento,
+    risco_evasao_sinal,
+    segmento_base_simulado,
     COUNT(*) AS total_clientes,
-    ROUND(AVG(100.0 * limite_consumido / NULLIF(limite_credito, 0)), 2) AS utilizacao_media_pct
+    ROUND(AVG(valor_transacoes_12m), 2) AS valor_medio_12m
 FROM clientes
-GROUP BY
+GROUP BY risco_evasao_sinal, segmento_base_simulado
+ORDER BY risco_evasao_sinal, total_clientes DESC;
+
+-- 5. Maiores clientes por valor, com contexto de recencia e risco.
+SELECT
+    id_cliente,
+    nome_cliente,
     categoria_cartao,
-    CASE
-        WHEN meses_como_cliente >= 60 THEN 'Relacionamento consolidado'
-        WHEN meses_como_cliente >= 36 THEN 'Relacionamento maduro'
-        WHEN meses_como_cliente >= 18 THEN 'Relacionamento em desenvolvimento'
-        ELSE 'Relacionamento recente'
-    END
-ORDER BY categoria_cartao, utilizacao_media_pct DESC;
+    regiao,
+    valor_transacoes_12m,
+    qtd_transacoes_12m,
+    dias_desde_ultima_transacao,
+    score_relacionamento,
+    risco_evasao_sinal,
+    segmento_base_simulado
+FROM clientes
+ORDER BY valor_transacoes_12m DESC, qtd_transacoes_12m DESC
+LIMIT 15;
+
+-- 6. Contas com alto limite e baixa utilizacao.
+SELECT
+    id_cliente,
+    nome_cliente,
+    categoria_cartao,
+    regiao,
+    limite_credito,
+    limite_consumido,
+    limite_disponivel,
+    percentual_utilizacao_limite,
+    valor_transacoes_12m,
+    score_relacionamento,
+    segmento_base_simulado
+FROM clientes
+WHERE limite_credito >= 25000
+  AND percentual_utilizacao_limite < 20
+ORDER BY limite_credito DESC, percentual_utilizacao_limite ASC
+LIMIT 20;

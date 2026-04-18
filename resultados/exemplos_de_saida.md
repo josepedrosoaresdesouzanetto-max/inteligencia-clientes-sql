@@ -1,70 +1,70 @@
-# Exemplos de Saida
+# Exemplos de Saída
 
-Resultados obtidos a partir de execucao validada em `2026-04-18`, carregando `dados/base_inteligencia_clientes_empresarial_1000.csv` e executando as camadas de regras, score e views finais em SQLite via `python + sqlite3`.
+Resultados obtidos a partir de execução validada em `2026-04-18`, com a carga de `dados/base_inteligencia_clientes_empresarial_1000.csv` e a execução das camadas de regras, score e views finais em SQLite via `python + sqlite3`.
 
-## Distribuicao final por segmento
+## Distribuição Final por Segmento
 
-| Segmento | Total de clientes | Valor total 12m | Prioridade media |
+| Segmento | Total de clientes | Valor total em 12 meses | Prioridade média |
 | --- | ---: | ---: | ---: |
-| Cliente estrategico | 35 | 3041359.56 | 86.93 |
+| Cliente estratégico | 35 | 3041359.56 | 86.93 |
 | Cliente com potencial de upgrade | 127 | 3928234.67 | 81.92 |
 | Cliente de alto potencial | 89 | 4025450.63 | 78.90 |
-| Cliente estavel | 432 | 10454705.93 | 63.02 |
+| Cliente estável | 432 | 10454705.93 | 63.02 |
 | Cliente premium subutilizado | 38 | 255802.36 | 43.22 |
-| Cliente em atencao | 119 | 1158196.60 | 42.38 |
-| Cliente com risco de evasao | 160 | 916320.50 | 28.93 |
+| Cliente em atenção | 119 | 1158196.60 | 42.38 |
+| Cliente com risco de evasão | 160 | 916320.50 | 28.93 |
 
-## Top clientes por score geral
+## Principais Clientes por Score Geral
 
-| Cliente | Segmento | Cartao | Score prioridade | Valor 12m |
+| Cliente | Segmento | Cartão | Score de prioridade | Valor em 12 meses |
 | --- | --- | --- | ---: | ---: |
-| Larissa Almeida | Cliente estrategico | Silver | 93.00 | 108308.99 |
-| Thiago Silva | Cliente estrategico | Silver | 93.00 | 68507.51 |
-| Karen Silva | Cliente estrategico | Silver | 92.60 | 63686.27 |
-| Patricia Costa | Cliente estrategico | Silver | 92.25 | 107665.72 |
-| William Barbosa | Cliente estrategico | Silver | 91.65 | 102512.09 |
+| Larissa Almeida | Cliente estratégico | Silver | 93.00 | 108308.99 |
+| Thiago Silva | Cliente estratégico | Silver | 93.00 | 68507.51 |
+| Karen Silva | Cliente estratégico | Silver | 92.60 | 63686.27 |
+| Patrícia Costa | Cliente estratégico | Silver | 92.25 | 107665.72 |
+| William Barbosa | Cliente estratégico | Silver | 91.65 | 102512.09 |
 | Lucas Barbosa | Cliente com potencial de upgrade | Silver | 91.30 | 77076.39 |
-| William Monteiro | Cliente estrategico | Silver | 91.25 | 55878.65 |
+| William Monteiro | Cliente estratégico | Silver | 91.25 | 55878.65 |
 | Karen Souza | Cliente com potencial de upgrade | Blue | 91.25 | 30902.07 |
 
-## Maiores riscos de evasao
+## Maiores Riscos de Evasão
 
-| Cliente | Score de risco | Dias sem transacao | Acao sugerida |
+| Cliente | Score de risco | Dias sem transação | Ação sugerida |
 | --- | ---: | ---: | --- |
-| Sabrina Carvalho | 100.00 | 172 | Plano de retencao e reativacao |
-| Isabela Santos | 100.00 | 165 | Plano de retencao e reativacao |
-| Aline Oliveira | 100.00 | 156 | Plano de retencao e reativacao |
-| Debora Almeida | 100.00 | 144 | Plano de retencao e reativacao |
-| Kaique Barbosa | 100.00 | 133 | Plano de retencao e reativacao |
+| Sabrina Carvalho | 100.00 | 172 | Plano de retenção e reativação |
+| Isabela Santos | 100.00 | 165 | Plano de retenção e reativação |
+| Aline Oliveira | 100.00 | 156 | Plano de retenção e reativação |
+| Débora Almeida | 100.00 | 144 | Plano de retenção e reativação |
+| Kaique Barbosa | 100.00 | 133 | Plano de retenção e reativação |
 
-## Clientes com maior potencial de upgrade
+## Clientes com Maior Potencial de Upgrade
 
-| Cliente | Cartao atual | Utilizacao do limite | Valor 12m | Score oportunidade |
+| Cliente | Cartão atual | Utilização do limite | Valor em 12 meses | Score de oportunidade |
 | --- | --- | ---: | ---: | ---: |
-| Andre Gomes | Silver | 53.09 | 39157.54 | 96.00 |
+| André Gomes | Silver | 53.09 | 39157.54 | 96.00 |
 | Karen Souza | Blue | 27.84 | 30902.07 | 96.00 |
 | Silvia Lima | Silver | 33.32 | 30579.70 | 96.00 |
 | Marcelo Souza | Blue | 23.58 | 42459.91 | 94.00 |
 | Silvia Pereira | Silver | 43.63 | 49711.03 | 92.00 |
 
-## Premium subutilizado
+## Clientes Premium Subutilizados
 
-| Cliente | Cartao | Utilizacao do limite | Valor 12m | Acao sugerida |
+| Cliente | Cartão | Utilização do limite | Valor em 12 meses | Ação sugerida |
 | --- | --- | ---: | ---: | --- |
-| Flavia Alves | Gold | 1.83 | 11509.33 | Acao de ativacao premium |
-| Igor Monteiro | Gold | 2.17 | 11667.32 | Acao de ativacao premium |
-| Aline Alves | Gold | 3.15 | 1623.10 | Acao de ativacao premium |
-| Karen Araujo | Platinum | 3.22 | 2487.65 | Acao de ativacao premium |
-| Flavia Carvalho | Gold | 3.24 | 10603.50 | Acao de ativacao premium |
+| Flávia Alves | Gold | 1.83 | 11509.33 | Ação de ativação premium |
+| Igor Monteiro | Gold | 2.17 | 11667.32 | Ação de ativação premium |
+| Aline Alves | Gold | 3.15 | 1623.10 | Ação de ativação premium |
+| Karen Araújo | Platinum | 3.22 | 2487.65 | Ação de ativação premium |
+| Flávia Carvalho | Gold | 3.24 | 10603.50 | Ação de ativação premium |
 
-## Coerencia com o segmento base simulado
+## Coerência com o Segmento Base Simulado
 
-- Coerencia geral do motor contra `segmento_base_simulado`: `68.60%`
-- A leitura deve ser tratada como benchmark de plausibilidade, nao como "acerto" absoluto, porque o projeto nao replica automaticamente o segmento base.
+- Coerência geral do motor em relação a `segmento_base_simulado`: `68.60%`
+- Essa leitura deve ser tratada como benchmark de plausibilidade, e não como taxa absoluta de acerto, porque o projeto não replica automaticamente o segmento base
 
-## Leituras executivas
+## Leituras Executivas
 
-- O projeto concentrou a maior prioridade media em `Cliente estrategico`, mas manteve `Cliente com potencial de upgrade` e `Cliente de alto potencial` como filas relevantes de crescimento.
-- `Cliente premium subutilizado` apareceu como grupo pequeno, de baixa tracao atual e forte espaco para ativacao.
-- `Cliente com risco de evasao` ficou com baixa prioridade geral por desenho, reforcando que o foco desse grupo e retencao, nao expansao comercial.
-- A coerencia de `68.60%` contra o segmento base mostra alinhamento razoavel com a base oficial sem abrir mao de logica propria.
+- O projeto concentrou a maior prioridade média em `Cliente estratégico`, mas manteve `Cliente com potencial de upgrade` e `Cliente de alto potencial` como filas relevantes de crescimento.
+- `Cliente premium subutilizado` apareceu como um grupo pequeno, de baixa tração atual e forte espaço para ativação.
+- `Cliente com risco de evasão` ficou com baixa prioridade geral por desenho, reforçando que o foco desse grupo é retenção, e não expansão comercial.
+- A coerência de `68.60%` em relação ao segmento base mostra alinhamento razoável com a base oficial, sem abrir mão de lógica própria.

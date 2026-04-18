@@ -1,27 +1,27 @@
-# Inteligencia de Clientes em SQL
+# Inteligência de Clientes em SQL
 
-Projeto autoral de analytics engineering para priorizacao comercial, segmentacao estrategica e leitura de risco em carteira de clientes.
+Projeto autoral de analytics engineering voltado à priorização comercial, à segmentação estratégica e à leitura de risco da carteira de clientes.
 
-O repositorio foi refatorado para usar como ativo central a base oficial `dados/base_inteligencia_clientes_empresarial_1000.csv`, com 1000 clientes e sinais analiticos suficientes para construir um motor de score auditavel, comparavel e util para negocio.
+O repositório foi refatorado para usar como ativo central a base oficial `dados/base_inteligencia_clientes_empresarial_1000.csv`, com 1.000 clientes e sinais analíticos suficientes para sustentar um motor de score auditável, comparável e útil para o negócio.
 
-## Problema de negocio
+## Problema de Negócio
 
-Times comerciais e de CRM raramente precisam de "um ranking unico de clientes". Eles precisam separar:
+Times comerciais e de CRM raramente precisam de um único ranking de clientes. Na prática, precisam distinguir:
 
-- quem sustenta valor recorrente e merece gestao dedicada
-- quem esta esfriando e exige acao de retencao
-- quem tem espaco real para upgrade ou ativacao
-- onde a carteira concentra oportunidade por regiao, canal e categoria
+- quem sustenta valor recorrente e merece gestão dedicada
+- quem está esfriando e exige ação de retenção
+- quem tem espaço real para upgrade ou ativação
+- onde a carteira concentra oportunidade por região, canal e categoria
 
-Este projeto trata esse problema com SQL legivel, regras explicitas e segmentacao com precedencia definida.
+Este projeto trata esse problema com SQL legível, regras explícitas e segmentação com precedência definida.
 
-## Base oficial
+## Base Oficial
 
 O projeto usa exclusivamente:
 
 - `dados/base_inteligencia_clientes_empresarial_1000.csv`
 
-A base antiga `clientes.csv` foi removida do fluxo principal. Toda a modelagem, documentacao e consultas agora assumem a estrutura e o vocabulario da base oficial, incluindo colunas como:
+A base antiga `clientes.csv` foi removida do fluxo principal. Toda a modelagem, a documentação e as consultas agora assumem a estrutura e o vocabulário da base oficial, incluindo colunas como:
 
 - `renda_mensal_estimada`
 - `cidade`
@@ -33,17 +33,17 @@ A base antiga `clientes.csv` foi removida do fluxo principal. Toda a modelagem, 
 - `risco_evasao_sinal`
 - `segmento_base_simulado`
 
-## O que o projeto entrega
+## O Que o Projeto Entrega
 
 - tabela base coerente com o CSV oficial
-- camada semantica de regras de negocio e features derivadas
-- score proprietario separado em relacionamento, risco e oportunidade
-- segmentacao final com precedencia explicita
-- views de consumo para operacao comercial e benchmark analitico
-- consultas estrategicas para leitura de carteira
-- documentacao tecnica orientada a decisao, nao apenas descritiva
+- camada semântica de regras de negócio e atributos derivados
+- score proprietário separado em relacionamento, risco e oportunidade
+- segmentação final com precedência explícita
+- views de consumo para operação comercial e benchmark analítico
+- consultas estratégicas para leitura da carteira
+- documentação técnica orientada à decisão, e não apenas à descrição do projeto
 
-## Estrutura do repositorio
+## Estrutura do Repositório
 
 ```text
 inteligencia-clientes-sql/
@@ -71,24 +71,24 @@ inteligencia-clientes-sql/
     `-- 08_relatorio_final.sql
 ```
 
-## Arquitetura analitica
+## Arquitetura Analítica
 
 O projeto foi organizado em cinco camadas:
 
 1. Base: tabela `clientes` aderente ao schema do CSV oficial.
-2. Carga: importacao do CSV oficial para SQLite.
-3. Regras de negocio: view `vw_clientes_regras_negocio` com features derivadas, validacoes de coerencia e flags auxiliares.
-4. Score e segmentacao: view `vw_clientes_score_segmentacao` com scores proprietarios, segmento final e recomendacao.
-5. Consumo: views finais, consultas estrategicas e relatorio executivo.
+2. Carga: importação do CSV oficial para SQLite.
+3. Regras de negócio: view `vw_clientes_regras_negocio` com atributos derivados, validações de coerência e flags auxiliares.
+4. Score e segmentação: view `vw_clientes_score_segmentacao` com scores proprietários, segmento final e recomendação de ação.
+5. Consumo: views finais, consultas estratégicas e relatório executivo.
 
-## Logica analitica
+## Lógica Analítica
 
-O desenho evita confiar cegamente em colunas derivadas da propria base. Por isso:
+O desenho evita confiar cegamente em colunas derivadas da própria base. Por isso:
 
-- `score_relacionamento` da base entra como sinal auxiliar, nao como score final do projeto
-- `potencial_upgrade_flag` entra como reforco de oportunidade, nao como classificacao final automatica
-- `risco_evasao_sinal` entra como fator de risco, mas nao substitui recencia, inatividade e queda de atividade
-- `segmento_base_simulado` e usado como benchmark de coerencia, nao como rotulo definitivo
+- `score_relacionamento` da base entra como sinal auxiliar, e não como score final do projeto
+- `potencial_upgrade_flag` entra como reforço de oportunidade, e não como classificação final automática
+- `risco_evasao_sinal` entra como fator de risco, mas não substitui recência, inatividade e queda de atividade
+- `segmento_base_simulado` é usado como benchmark de coerência, e não como rótulo definitivo
 
 Scores finais calculados:
 
@@ -99,34 +99,34 @@ Scores finais calculados:
 
 Segmentos finais produzidos:
 
-- `Cliente estrategico`
+- `Cliente estratégico`
 - `Cliente de alto potencial`
-- `Cliente estavel`
-- `Cliente em atencao`
-- `Cliente com risco de evasao`
+- `Cliente estável`
+- `Cliente em atenção`
+- `Cliente com risco de evasão`
 - `Cliente premium subutilizado`
 - `Cliente com potencial de upgrade`
 
-O projeto tambem cria uma leitura operacional adicional de prioridade:
+O projeto também cria uma leitura operacional adicional de prioridade:
 
 - `Alta prioridade comercial`
-- `Media prioridade comercial`
+- `Média prioridade comercial`
 - `Baixa prioridade comercial`
 
-## Perguntas de negocio respondidas
+## Perguntas de Negócio Respondidas
 
-- Quais clientes tem maior score geral?
+- Quais clientes têm maior score geral?
 - Quais clientes devem ser priorizados pela equipe comercial?
 - Quais clientes combinam alto valor e baixo risco?
-- Quais clientes concentram maior risco de evasao?
-- Quais clientes premium estao subutilizando o limite?
-- Quais clientes tem potencial de upgrade?
-- Quais regioes concentram mais clientes estrategicos?
-- Quais perfis combinam alto limite e baixa utilizacao?
+- Quais clientes concentram maior risco de evasão?
+- Quais clientes premium estão subutilizando o limite?
+- Quais clientes têm potencial de upgrade?
+- Quais regiões concentram mais clientes estratégicos?
+- Quais perfis combinam alto limite e baixa utilização?
 - Como a carteira se distribui por segmento final?
-- Quao coerente esta a segmentacao final versus o `segmento_base_simulado`?
+- Quão coerente está a segmentação final em relação ao `segmento_base_simulado`?
 
-## Como executar
+## Como Executar
 
 Forma mais simples:
 
@@ -138,8 +138,8 @@ Esse comando:
 
 - cria o banco local `inteligencia_clientes.db`
 - carrega `dados/base_inteligencia_clientes_empresarial_1000.csv`
-- monta as views analiticas finais
-- imprime um resumo curto de validacao no terminal
+- monta as views analíticas finais
+- imprime um resumo curto de validação no terminal
 
 Se quiser gerar o banco em outro local:
 
@@ -158,7 +158,7 @@ sqlite3 inteligencia_clientes.db ".read sql/07_views_finais.sql"
 sqlite3 inteligencia_clientes.db ".read sql/08_relatorio_final.sql"
 ```
 
-Ordem analitica do projeto:
+Ordem analítica do projeto:
 
 1. `sql/01_criacao_tabelas.sql`
 2. `sql/02_carga_ou_insercao.sql`
@@ -169,20 +169,20 @@ Ordem analitica do projeto:
 7. `sql/07_views_finais.sql`
 8. `sql/08_relatorio_final.sql`
 
-## Diferenciais tecnicos
+## Diferenciais Técnicos
 
-- refatoracao orientada por base oficial, nao por dataset de exemplo pequeno
-- score proprietario com pesos e precedencia explicitos
-- uso critico dos sinais nativos do CSV em vez de reproducao automatica dos rotulos de origem
-- comparacao entre segmento calculado e segmento base simulado
-- queries com foco em uso por comercial, CRM e inteligencia de carteira
-- documentacao que explica decisoes, assuncoes e riscos interpretativos
+- refatoração orientada pela base oficial, e não por um dataset pequeno de exemplo
+- score proprietário com pesos e precedência explícitos
+- uso crítico dos sinais nativos do CSV, em vez de reprodução automática dos rótulos de origem
+- comparação entre o segmento calculado e o segmento base simulado
+- queries com foco em uso por Comercial, CRM e inteligência de carteira
+- documentação que explica decisões, premissas e riscos interpretativos
 
-## Leitura recomendada
+## Leitura Recomendada
 
-- [Arquitetura](docs/arquitetura_do_projeto.md)
-- [Logica do Score](docs/logica_do_score.md)
-- [Perguntas de Negocio](docs/perguntas_de_negocio.md)
-- [Dicionario de Dados](docs/dicionario_de_dados.md)
-- [Validacoes e Assuncoes](docs/validacoes_e_assuncoes.md)
-- [Exemplos de Saida](resultados/exemplos_de_saida.md)
+- [Arquitetura do Projeto](docs/arquitetura_do_projeto.md)
+- [Lógica do Score](docs/logica_do_score.md)
+- [Perguntas de Negócio](docs/perguntas_de_negocio.md)
+- [Dicionário de Dados](docs/dicionario_de_dados.md)
+- [Validações e Assunções](docs/validacoes_e_assuncoes.md)
+- [Exemplos de Saída](resultados/exemplos_de_saida.md)

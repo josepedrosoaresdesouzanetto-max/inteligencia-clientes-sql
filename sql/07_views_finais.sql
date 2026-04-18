@@ -1,5 +1,5 @@
 -- 07_views_finais.sql
--- Views finais para consumo comercial e benchmark analitico.
+-- Views finais para consumo comercial e benchmark analítico.
 
 DROP VIEW IF EXISTS vw_clientes_prioridade_comercial;
 DROP VIEW IF EXISTS vw_distribuicao_segmentos_finais;
@@ -47,11 +47,11 @@ WITH base AS (
         segmento_cliente_final,
         segmento_base_simulado,
         CASE
-            WHEN segmento_cliente_final = 'Cliente estrategico' THEN 'estrategico'
+            WHEN segmento_cliente_final = 'Cliente estratégico' THEN 'estrategico'
             WHEN segmento_cliente_final = 'Cliente de alto potencial' THEN 'alto_potencial'
-            WHEN segmento_cliente_final = 'Cliente estavel' THEN 'estavel'
-            WHEN segmento_cliente_final = 'Cliente em atencao' THEN 'atencao'
-            WHEN segmento_cliente_final = 'Cliente com risco de evasao' THEN 'risco_evasao'
+            WHEN segmento_cliente_final = 'Cliente estável' THEN 'estavel'
+            WHEN segmento_cliente_final = 'Cliente em atenção' THEN 'atencao'
+            WHEN segmento_cliente_final = 'Cliente com risco de evasão' THEN 'risco_evasao'
             WHEN segmento_cliente_final = 'Cliente premium subutilizado' THEN 'premium_subutilizado'
             WHEN segmento_cliente_final = 'Cliente com potencial de upgrade' THEN 'potencial_upgrade'
         END AS segmento_projeto_normalizado

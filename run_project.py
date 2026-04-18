@@ -18,7 +18,7 @@ SETUP_SQL_FILES = [
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Cria o banco SQLite local do projeto de inteligencia de clientes."
+        description="Cria o banco SQLite local do projeto de inteligência de clientes."
     )
     parser.add_argument(
         "--db-path",
@@ -37,7 +37,7 @@ def import_csv(connection: sqlite3.Connection, csv_path: Path) -> None:
         reader = csv.DictReader(file)
         columns = reader.fieldnames
         if not columns:
-            raise ValueError("CSV sem cabecalho ou vazio.")
+            raise ValueError("CSV sem cabeçalho ou vazio.")
 
         placeholders = ",".join("?" for _ in columns)
         insert_sql = (
@@ -84,12 +84,12 @@ def print_summary(connection: sqlite3.Connection, db_path: Path) -> None:
 
     print(f"Banco gerado em: {db_path}")
     print(f"Total de clientes carregados: {total_clientes}")
-    print(f"Coerencia contra segmento_base_simulado: {coerencia_pct}%")
-    print("Distribuicao final por segmento:")
+    print(f"Coerência em relação a segmento_base_simulado: {coerencia_pct}%")
+    print("Distribuição final por segmento:")
     for row in segmentos:
         print(
             f"- {row['segmento_cliente_final']}: "
-            f"{row['total_clientes']} clientes | prioridade media {row['prioridade_media']}"
+            f"{row['total_clientes']} clientes | prioridade média {row['prioridade_media']}"
         )
 
 

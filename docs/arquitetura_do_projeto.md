@@ -1,75 +1,75 @@
 # Arquitetura do Projeto
 
-## Visao geral
+## Visão Geral
 
-O repositorio foi reorganizado para funcionar como um pequeno sistema analitico de inteligencia de clientes, com separacao clara entre dado bruto, feature derivation, score, segmentacao e consumo por negocio.
+O repositório foi reorganizado para funcionar como um pequeno sistema analítico de inteligência de clientes, com separação clara entre dado bruto, derivação de atributos, score, segmentação e consumo por negócio.
 
-O objetivo nao e apenas classificar clientes. O objetivo e manter uma arquitetura em que seja possivel explicar:
+O objetivo não é apenas classificar clientes. A proposta é manter uma arquitetura em que seja possível explicar:
 
 - qual dado entra em cada regra
-- qual parte e sinal de origem e qual parte e decisao do projeto
-- como a segmentacao final foi formada
-- onde existem riscos de interpretacao
+- qual parte é sinal de origem e qual parte é decisão do projeto
+- como a segmentação final foi formada
+- onde existem riscos de interpretação
 
 ## Camadas
 
-### 1. Dado de origem
+### 1. Dado de Origem
 
 Arquivo: `dados/base_inteligencia_clientes_empresarial_1000.csv`
 
-Essa e a base oficial do projeto. Ela combina:
+Essa é a base oficial do projeto. Ela combina:
 
 - atributos cadastrais
-- perfil geografico
+- perfil geográfico
 - comportamento transacional
 - sinais de relacionamento
-- flags auxiliares de negocio
+- flags auxiliares de negócio
 - um segmento base simulado para benchmark
 
-### 2. Tabela base
+### 2. Tabela Base
 
 Arquivo: `sql/01_criacao_tabelas.sql`
 
-Cria a tabela `clientes` aderente ao schema do CSV oficial, com restricoes basicas de integridade para:
+Cria a tabela `clientes`, aderente ao schema do CSV oficial, com restrições básicas de integridade para:
 
 - chaves
-- faixas numericas
-- coerencia de limite
-- presenca de colunas centrais para score e segmentacao
+- faixas numéricas
+- coerência de limite
+- presença de colunas centrais para score e segmentação
 
 ### 3. Carga
 
 Arquivo: `sql/02_carga_ou_insercao.sql`
 
-Mantem o CSV como ativo principal e documenta a importacao para SQLite via `.import`. A carga nao replica 1000 linhas em `INSERT` manual porque o valor do projeto esta na base oficial e na modelagem, nao em duplicar o dataset dentro do SQL.
+Mantém o CSV como ativo principal e documenta a importação para SQLite via `.import`. A carga não replica 1.000 linhas em `INSERT` manual porque o valor do projeto está na base oficial e na modelagem, e não em duplicar o dataset dentro do SQL.
 
-### 4. Regras de negocio
+### 4. Regras de Negócio
 
 Arquivo: `sql/04_regras_de_negocio.sql`
 
 Cria a view `vw_clientes_regras_negocio`, que concentra:
 
-- metricas recalculadas para auditoria de coerencia
-- flags binarios para investimento, emprestimo, uso de limite e maturidade
-- buckets de recencia, utilizacao e relacionamento
-- sinais auxiliares do projeto para premium subutilizado e potencial de upgrade
+- métricas recalculadas para auditoria de coerência
+- flags binários para investimento, empréstimo, uso do limite e maturidade
+- faixas de recência, utilização e relacionamento
+- sinais auxiliares do projeto para cliente premium subutilizado e potencial de upgrade
 
-Essa camada reduz duplicacao e torna a etapa de score mais auditavel.
+Essa camada reduz duplicação e torna a etapa de score mais auditável.
 
-### 5. Score e segmentacao
+### 5. Score e Segmentação
 
 Arquivo: `sql/05_score_e_segmentacao.sql`
 
 Cria a view `vw_clientes_score_segmentacao` com quatro blocos:
 
-- componentes de score de relacionamento
-- componentes de risco de evasao
-- componentes de oportunidade comercial
-- consolidacao final de segmento, prioridade comercial e recomendacao
+- componentes do score de relacionamento
+- componentes do score de risco de evasão
+- componentes do score de oportunidade comercial
+- consolidação final de segmento, prioridade comercial e recomendação de ação
 
-O desenho evita sobrepor os sinais da base ao score do projeto. Os campos nativos `score_relacionamento`, `potencial_upgrade_flag`, `risco_evasao_sinal` e `segmento_base_simulado` entram como referencia ou reforco, nao como verdade final.
+O desenho evita sobrepor os sinais da base ao score do projeto. Os campos nativos `score_relacionamento`, `potencial_upgrade_flag`, `risco_evasao_sinal` e `segmento_base_simulado` entram como referência ou reforço, e não como verdade final.
 
-### 6. Views finais
+### 6. Views Finais
 
 Arquivo: `sql/07_views_finais.sql`
 
@@ -79,53 +79,53 @@ Expande a camada final em produtos de consumo:
 - `vw_distribuicao_segmentos_finais`
 - `vw_benchmark_segmentacao`
 
-Essas views facilitam o uso por comercial, CRM e revisao analitica.
+Essas views facilitam o uso por Comercial, CRM e revisão analítica.
 
-### 7. Consumo e relatorio
+### 7. Consumo e Relatório
 
 Arquivos:
 
 - `sql/06_consultas_estrategicas.sql`
 - `sql/08_relatorio_final.sql`
 
-As consultas foram organizadas para responder perguntas de negocio reais, com foco em:
+As consultas foram organizadas para responder perguntas de negócio reais, com foco em:
 
-- priorizacao de carteira
-- risco
+- priorização da carteira
+- risco de evasão
 - upgrade
-- ativacao premium
-- distribuicao regional
-- coerencia entre segmento calculado e benchmark
+- ativação premium
+- distribuição regional
+- coerência entre segmento calculado e benchmark
 
-## Decisoes de modelagem
+## Decisões de Modelagem
 
-### Manter a base denormalizada
+### Manter a Base Denormalizada
 
-Para este escopo, a base denormalizada e adequada. O foco do projeto esta em analytics engineering e leitura de negocio, nao em reproduzir um modelo transacional altamente normalizado sem ganho analitico real.
+Para este escopo, a base denormalizada é adequada. O foco do projeto está em analytics engineering e leitura de negócio, e não em reproduzir um modelo transacional altamente normalizado sem ganho analítico real.
 
-### Separar score base de score do projeto
+### Separar o Score da Base do Score do Projeto
 
-Como o CSV ja traz `score_relacionamento`, a arquitetura distingue:
+Como o CSV já traz `score_relacionamento`, a arquitetura distingue:
 
 - score nativo da base
 - score relacional recalculado pelo projeto
 
-Isso evita misturar fonte e output na mesma semantica.
+Isso evita misturar fonte e saída na mesma semântica.
 
-### Segmentar por precedencia
+### Segmentar por Precedência
 
-A ordem de decisao foi desenhada para evitar conflitos logicos, por exemplo:
+A ordem de decisão foi desenhada para evitar conflitos lógicos, por exemplo:
 
-- um cliente em risco nao deve ser priorizado automaticamente para upsell
-- um cliente premium subutilizado nao deve desaparecer dentro do grupo estavel
-- um cliente com forte potencial de upgrade nao deve ser tratado como apenas "alto potencial"
+- um cliente em risco não deve ser priorizado automaticamente para upsell
+- um cliente premium subutilizado não deve desaparecer dentro do grupo estável
+- um cliente com forte potencial de upgrade não deve ser tratado apenas como alto potencial
 
-## Fluxo recomendado
+## Fluxo Recomendado
 
-1. criar tabela base
+1. criar a tabela base
 2. importar o CSV oficial
-3. executar consultas exploratorias
-4. criar a camada de regras de negocio
+3. executar as consultas exploratórias
+4. criar a camada de regras de negócio
 5. calcular score e segmento final
-6. criar views finais
-7. executar consultas estrategicas e relatorio consolidado
+6. criar as views finais
+7. executar as consultas estratégicas e o relatório consolidado

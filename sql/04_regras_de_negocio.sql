@@ -1,5 +1,5 @@
 -- 04_regras_de_negocio.sql
--- Camada semantica com metricas derivadas, validacoes e flags auxiliares.
+-- Camada semântica com métricas derivadas, validações e flags auxiliares.
 
 DROP VIEW IF EXISTS vw_clientes_regras_negocio;
 
@@ -79,9 +79,9 @@ SELECT
         ELSE 'muito frio'
     END AS faixa_recencia_transacional,
     CASE
-        WHEN c.percentual_utilizacao_limite < 10 THEN 'ociosidade critica'
-        WHEN c.percentual_utilizacao_limite < 20 THEN 'baixa utilizacao'
-        WHEN c.percentual_utilizacao_limite < 40 THEN 'utilizacao equilibrada'
+        WHEN c.percentual_utilizacao_limite < 10 THEN 'ociosidade crítica'
+        WHEN c.percentual_utilizacao_limite < 20 THEN 'baixa utilização'
+        WHEN c.percentual_utilizacao_limite < 40 THEN 'utilização equilibrada'
         WHEN c.percentual_utilizacao_limite < 55 THEN 'uso relevante'
         ELSE 'uso intenso'
     END AS faixa_utilizacao_limite,

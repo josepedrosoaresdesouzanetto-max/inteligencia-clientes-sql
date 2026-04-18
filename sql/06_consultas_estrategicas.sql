@@ -1,5 +1,5 @@
 -- 06_consultas_estrategicas.sql
--- Consultas orientadas a negocio sobre a camada final.
+-- Consultas orientadas a negócio sobre a camada final.
 
 -- 1. Clientes com maior score geral.
 SELECT
@@ -29,7 +29,7 @@ SELECT
     score_oportunidade_comercial_projeto
 FROM vw_clientes_score_segmentacao
 WHERE faixa_prioridade_comercial = 'Alta prioridade comercial'
-  AND segmento_cliente_final NOT IN ('Cliente com risco de evasao')
+  AND segmento_cliente_final NOT IN ('Cliente com risco de evasão')
 ORDER BY score_prioridade_geral DESC, score_oportunidade_comercial_projeto DESC
 LIMIT 25;
 
@@ -49,7 +49,7 @@ WHERE valor_transacoes_12m >= 40000
 ORDER BY valor_transacoes_12m DESC, score_prioridade_geral DESC
 LIMIT 20;
 
--- 4. Clientes com maior risco de evasao.
+-- 4. Clientes com maior risco de evasão.
 SELECT
     id_cliente,
     nome_cliente,
@@ -61,7 +61,7 @@ SELECT
     score_risco_evasao_projeto,
     recomendacao_acao
 FROM vw_clientes_score_segmentacao
-WHERE segmento_cliente_final = 'Cliente com risco de evasao'
+WHERE segmento_cliente_final = 'Cliente com risco de evasão'
 ORDER BY score_risco_evasao_projeto DESC, dias_desde_ultima_transacao DESC
 LIMIT 25;
 
@@ -97,11 +97,11 @@ WHERE segmento_cliente_final = 'Cliente com potencial de upgrade'
 ORDER BY score_oportunidade_comercial_projeto DESC, valor_transacoes_12m DESC
 LIMIT 25;
 
--- 7. Regioes com maior concentracao de clientes estrategicos e de alto potencial.
+-- 7. Regiões com maior concentração de clientes estratégicos e de alto potencial.
 SELECT
     regiao,
     COUNT(*) AS total_clientes,
-    SUM(CASE WHEN segmento_cliente_final = 'Cliente estrategico' THEN 1 ELSE 0 END) AS clientes_estrategicos,
+    SUM(CASE WHEN segmento_cliente_final = 'Cliente estratégico' THEN 1 ELSE 0 END) AS clientes_estrategicos,
     SUM(CASE WHEN segmento_cliente_final = 'Cliente de alto potencial' THEN 1 ELSE 0 END) AS clientes_alto_potencial,
     ROUND(SUM(valor_transacoes_12m), 2) AS valor_total_12m,
     ROUND(AVG(score_prioridade_geral), 2) AS score_prioridade_medio
@@ -109,7 +109,7 @@ FROM vw_clientes_score_segmentacao
 GROUP BY regiao
 ORDER BY clientes_estrategicos DESC, clientes_alto_potencial DESC, valor_total_12m DESC;
 
--- 8. Perfis associados a alto limite e baixa utilizacao.
+-- 8. Perfis associados a alto limite e baixa utilização.
 SELECT
     categoria_cartao,
     regiao,
@@ -124,7 +124,7 @@ WHERE limite_credito >= 20000
 GROUP BY categoria_cartao, regiao, faixa_utilizacao_limite
 ORDER BY limite_medio DESC, total_clientes DESC;
 
--- 9. Distribuicao final da carteira por segmento calculado.
+-- 9. Distribuição final da carteira por segmento calculado.
 SELECT
     segmento_cliente_final,
     COUNT(*) AS total_clientes,
@@ -134,7 +134,7 @@ FROM vw_clientes_score_segmentacao
 GROUP BY segmento_cliente_final
 ORDER BY score_prioridade_medio DESC;
 
--- 10. Coerencia entre segmento final e segmento base simulado.
+-- 10. Coerência entre segmento final e segmento base simulado.
 SELECT
     segmento_cliente_final,
     segmento_base_simulado,

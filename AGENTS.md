@@ -1,32 +1,32 @@
 # AGENTS.md
 
-## Base oficial
+## Base Oficial
 
-- toda nova logica deve assumir `dados/base_inteligencia_clientes_empresarial_1000.csv` como fonte oficial
-- referencias antigas a `clientes.csv` nao devem voltar para o projeto
+- toda nova lógica deve assumir `dados/base_inteligencia_clientes_empresarial_1000.csv` como fonte oficial
+- referências antigas a `clientes.csv` não devem voltar ao projeto
 
-## Padrao de SQL
+## Padrão de SQL
 
-- usar SQL legivel, com CTEs nomeadas pelo papel analitico
-- manter alias curtos e semanticos
+- usar SQL legível, com CTEs nomeadas de acordo com o papel analítico
+- manter aliases curtos, consistentes e semânticos
 - separar base, regras, score, views finais e consultas em arquivos distintos
-- explicitar precedencia de segmentos e thresholds de negocio
+- explicitar a precedência dos segmentos e os limiares de negócio
 
-## Nomeacao
+## Nomeação
 
-- nomes de arquivos numerados devem refletir a ordem de execucao
+- nomes de arquivos numerados devem refletir a ordem de execução
 - tabelas e views devem usar nomes descritivos e consistentes
-- colunas derivadas do projeto devem se distinguir de sinais nativos da base quando houver ambiguidade
+- colunas derivadas do projeto devem se distinguir dos sinais nativos da base quando houver ambiguidade
 
-## Documentacao
+## Documentação
 
-- README e docs devem refletir a logica vigente
-- qualquer mudanca de score, regra ou segmento precisa atualizar a explicacao tecnica correspondente
-- documentar quando uma coluna for usada como benchmark, feature auxiliar ou output final
+- README e documentação devem refletir a lógica vigente
+- qualquer mudança de score, regra ou segmento precisa atualizar a explicação técnica correspondente
+- documentar quando uma coluna for usada como benchmark, sinal auxiliar ou saída final
 
-## Validacao antes de concluir
+## Validação Antes de Concluir
 
-- revisar coerencia entre CSV, tabela base, views e consultas
-- validar se score e segmento continuam defensaveis
-- procurar referencias antigas a categorias, colunas ou arquivos obsoletos
-- checar se a documentacao explica a intencao analitica sem inflar a complexidade
+- revisar a coerência entre CSV, tabela base, views e consultas
+- validar se score e segmentação continuam defensáveis
+- procurar referências antigas a categorias, colunas ou arquivos obsoletos
+- checar se a documentação explica a intenção analítica com clareza, sem inflar a complexidade

@@ -1,84 +1,84 @@
-# Logica do Score
+# Lógica do Score
 
-## Principio de desenho
+## Princípio de Desenho
 
-O score final foi redesenhado para a base oficial de 1000 clientes. A logica evita dois erros comuns:
+O score final foi redesenhado para a base oficial de 1.000 clientes. A lógica evita dois erros comuns:
 
-- confiar demais em colunas derivadas que ja chegam prontas no CSV
-- reaproveitar thresholds de um dataset pequeno que nao representa mais a distribuicao atual
+- confiar demais em colunas derivadas que já chegam prontas no CSV
+- reaproveitar limiares de um dataset pequeno, que não representa a distribuição atual
 
-Por isso o projeto usa os sinais nativos como suporte e recalcula o score principal a partir de comportamento, recencia, maturidade e uso do produto.
+Por isso, o projeto usa os sinais nativos como suporte e recalcula o score principal a partir de comportamento, recência, maturidade e uso do produto.
 
 ## Eixo 1. `score_relacionamento_projeto`
 
 Faixa: `0` a `100`
 
-Objetivo: medir a qualidade atual do relacionamento com base em valor, frequencia, estabilidade e profundidade.
+Objetivo: medir a qualidade atual do relacionamento com base em valor, frequência, estabilidade e profundidade.
 
 Componentes:
 
-| Componente | Peso maximo | Racional |
+| Componente | Peso máximo | Racional |
 | --- | ---: | --- |
 | score de relacionamento da base | 25 | aproveita o sinal original sem transformar esse campo em verdade final |
-| valor transacionado | 20 | separa clientes pelo impacto economico |
-| recorrencia transacional | 15 | diferencia habito de uso de movimentacao esporadica |
-| maturidade do relacionamento | 10 | reconhece historico consolidado |
-| recencia e atividade recente | 10 | valoriza clientes ativos e proximos |
-| qualidade de uso do limite | 10 | considera intensidade saudavel de uso |
-| profundidade de relacionamento | 10 | observa emprestimo, investimento e prioridade comercial |
+| valor transacionado | 20 | separa clientes pelo impacto econômico |
+| recorrência transacional | 15 | diferencia hábito de uso de movimentação esporádica |
+| maturidade do relacionamento | 10 | reconhece histórico consolidado |
+| recência e atividade recente | 10 | valoriza clientes ativos e próximos |
+| qualidade de uso do limite | 10 | considera intensidade saudável de uso |
+| profundidade de relacionamento | 10 | observa empréstimo, investimento e prioridade comercial |
 
 Leitura:
 
-- score alto sugere base ativa, madura e economicamente relevante
-- score baixo sugere relacionamento fragil ou pouco desenvolvido
+- score alto sugere uma base ativa, madura e economicamente relevante
+- score baixo sugere relacionamento frágil ou pouco desenvolvido
 
 ## Eixo 2. `score_risco_evasao_projeto`
 
 Faixa: `0` a `100`
 
-Objetivo: medir risco de perda. Quanto maior, pior.
+Objetivo: medir o risco de perda. Quanto maior, pior.
 
 Componentes:
 
-| Componente | Peso maximo | Racional |
+| Componente | Peso máximo | Racional |
 | --- | ---: | --- |
-| dias desde a ultima transacao | 25 | principal sinal de esfriamento recente |
-| inatividade em 12 meses | 20 | reforca desengajamento estrutural |
-| baixa atividade transacional | 15 | captura deterioracao de uso |
-| pressao de contato | 10 | muitos contatos podem indicar friccao |
-| baixa utilizacao do limite | 10 | ajuda a identificar clientes que quase nao usam o produto |
-| risco nativo da base | 15 | usa o sinal `risco_evasao_sinal` como reforco auxiliar |
-| score relacional muito baixo | 5 | corrige casos de vinculo claramente fragil |
+| dias desde a última transação | 25 | principal sinal de esfriamento recente |
+| inatividade em 12 meses | 20 | reforça o desengajamento estrutural |
+| baixa atividade transacional | 15 | captura a deterioração de uso |
+| pressão de contato | 10 | muitos contatos podem indicar fricção |
+| baixa utilização do limite | 10 | ajuda a identificar clientes que quase não usam o produto |
+| risco nativo da base | 15 | usa o sinal `risco_evasao_sinal` como reforço auxiliar |
+| score relacional muito baixo | 5 | corrige casos de vínculo claramente frágil |
 
 Leitura:
 
-- score alto pede acao de retencao e reativacao
-- score baixo indica carteira mais saudavel
+- score alto pede ação de retenção e reativação
+- score baixo indica carteira mais saudável
 
 ## Eixo 3. `score_oportunidade_comercial_projeto`
 
 Faixa: `0` a `100`
 
-Objetivo: medir espaco comercial defensavel, sem recomendar oferta para clientes frios ou claramente em risco.
+Objetivo: medir espaço comercial defensável, sem recomendar oferta para clientes frios ou claramente em risco.
 
 Componentes:
 
-| Componente | Peso maximo | Racional |
+| Componente | Peso máximo | Racional |
 | --- | ---: | --- |
-| tracao comercial atual | 20 | valor e frequencia sustentam o potencial |
-| prontidao relacional | 20 | evita ofertar em momento ruim |
-| gap de categoria | 20 | identifica upgrade e uso acima do nivel atual |
-| uso do limite e espaco de crescimento | 10 | considera headroom e intensidade de uso |
+| tração comercial atual | 20 | valor e frequência sustentam o potencial |
+| prontidão relacional | 20 | evita ofertar em momento inadequado |
+| gap de categoria | 20 | identifica upgrade e uso acima do nível atual |
+| uso do limite e espaço de crescimento | 10 | considera headroom e intensidade de uso |
 | maturidade do relacionamento | 10 | evita superestimar clientes muito recentes |
-| abertura para relacionamento mais profundo | 5 | considera ausencia de investimento como espaco comercial |
-| alinhamento com sinais de upgrade | 15 | usa a flag nativa e a flag do projeto como reforco |
+| abertura para relacionamento mais profundo | 5 | considera a ausência de investimento como espaço comercial |
+| alinhamento com sinais de upgrade | 15 | usa a flag nativa e a flag do projeto como reforço |
 
 Leitura:
 
 - score alto sugere boa chance de retorno comercial
-- score baixo sugere pouca aderencia a acao de crescimento
+- score baixo sugere baixa aderência a ações de crescimento
 
-## Formula do score final
+## Fórmula do Score Final
 
 ```text
 score_prioridade_geral =
@@ -89,31 +89,31 @@ score_prioridade_geral =
 
 Racional:
 
-- relacionamento tem o maior peso porque protege o valor ja existente
-- oportunidade vem em seguida porque o projeto tambem precisa orientar crescimento
+- relacionamento tem o maior peso porque protege o valor já existente
+- oportunidade vem em seguida porque o projeto também precisa orientar crescimento
 - risco entra como fator corretivo importante, sem dominar toda a leitura
 
-## Segmentacao final
+## Segmentação Final
 
-A segmentacao segue precedencia explicita:
+A segmentação segue precedência explícita:
 
-1. `Cliente com risco de evasao`
+1. `Cliente com risco de evasão`
 2. `Cliente premium subutilizado`
-3. `Cliente estrategico`
+3. `Cliente estratégico`
 4. `Cliente com potencial de upgrade`
 5. `Cliente de alto potencial`
-6. `Cliente em atencao`
-7. `Cliente estavel`
+6. `Cliente em atenção`
+7. `Cliente estável`
 
 Essa ordem evita conflitos como:
 
-- fazer upsell em cliente com forte risco de perda
-- esconder premium subutilizado dentro de um grupo generico
-- tratar clientes com upgrade claro apenas como oportunidade ampla
+- fazer upsell para um cliente com forte risco de perda
+- esconder um cliente premium subutilizado dentro de um grupo genérico
+- tratar um cliente com upgrade claro apenas como oportunidade ampla
 
-## Papel dos sinais nativos da base
+## Papel dos Sinais Nativos da Base
 
-- `score_relacionamento`: entra como um componente, nao como output final
-- `potencial_upgrade_flag`: reforca a leitura de oportunidade quando coerente com o comportamento
-- `risco_evasao_sinal`: reforca risco, mas nao substitui recencia e inatividade
-- `segmento_base_simulado`: serve para benchmark de coerencia apos o calculo do projeto
+- `score_relacionamento`: entra como componente, e não como saída final
+- `potencial_upgrade_flag`: reforça a leitura de oportunidade quando coerente com o comportamento
+- `risco_evasao_sinal`: reforça a leitura de risco, mas não substitui recência e inatividade
+- `segmento_base_simulado`: serve como benchmark de coerência após o cálculo do projeto

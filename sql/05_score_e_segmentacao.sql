@@ -1,5 +1,5 @@
 -- 05_score_e_segmentacao.sql
--- Score proprietario e segmentacao final alinhados a base oficial.
+-- Score proprietário e segmentação final alinhados à base oficial.
 
 DROP VIEW IF EXISTS vw_clientes_score_segmentacao;
 
@@ -207,13 +207,13 @@ SELECT
             (s.score_relacionamento_projeto * 0.40)
             + (s.score_oportunidade_comercial_projeto * 0.35)
             + ((100 - s.score_risco_evasao_projeto) * 0.25)
-        ) >= 60 THEN 'Media prioridade comercial'
+        ) >= 60 THEN 'Média prioridade comercial'
         ELSE 'Baixa prioridade comercial'
     END AS faixa_prioridade_comercial,
     CASE
         WHEN s.score_risco_evasao_projeto >= 70
              OR s.flag_risco_reativacao_urgente = 1
-        THEN 'Cliente com risco de evasao'
+        THEN 'Cliente com risco de evasão'
         WHEN s.flag_premium_subutilizado_projeto = 1
              AND s.score_risco_evasao_projeto < 70
         THEN 'Cliente premium subutilizado'
@@ -222,7 +222,7 @@ SELECT
              AND s.score_risco_evasao_projeto <= 30
              AND s.valor_transacoes_12m >= 55000
              AND s.qtd_transacoes_12m >= 60
-        THEN 'Cliente estrategico'
+        THEN 'Cliente estratégico'
         WHEN s.flag_potencial_upgrade_projeto = 1
              AND s.score_oportunidade_comercial_projeto >= 65
              AND s.score_risco_evasao_projeto < 50
@@ -233,28 +233,28 @@ SELECT
         THEN 'Cliente de alto potencial'
         WHEN s.score_risco_evasao_projeto >= 45
              OR (s.dias_desde_ultima_transacao >= 60 AND s.score_relacionamento_base < 45)
-        THEN 'Cliente em atencao'
-        ELSE 'Cliente estavel'
+        THEN 'Cliente em atenção'
+        ELSE 'Cliente estável'
     END AS segmento_cliente_final,
     CASE
         WHEN s.score_risco_evasao_projeto >= 70
              OR s.flag_risco_reativacao_urgente = 1
-        THEN 'Plano de retencao e reativacao'
+        THEN 'Plano de retenção e reativação'
         WHEN s.flag_premium_subutilizado_projeto = 1
              AND s.score_risco_evasao_projeto < 70
-        THEN 'Acao de ativacao premium'
+        THEN 'Ação de ativação premium'
         WHEN s.flag_potencial_upgrade_projeto = 1
              AND s.score_oportunidade_comercial_projeto >= 65
         THEN 'Oferta de upgrade consultivo'
         WHEN s.score_relacionamento_projeto >= 82
              AND s.score_risco_evasao_projeto <= 30
-        THEN 'Gestao prioritaria de carteira'
+        THEN 'Gestão prioritária de carteira'
         WHEN s.score_oportunidade_comercial_projeto >= 68
              AND s.score_risco_evasao_projeto < 45
         THEN 'Campanha consultiva de crescimento'
         WHEN s.score_risco_evasao_projeto >= 45
         THEN 'Monitoramento comercial assistido'
-        ELSE 'Relacionamento de manutencao'
+        ELSE 'Relacionamento de manutenção'
     END AS recomendacao_acao,
     CASE
         WHEN s.segmento_base_simulado = (

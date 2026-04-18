@@ -1,29 +1,29 @@
-# Validacoes e Assuncoes
+# Validações e Assunções
 
-## Validacoes aplicadas
+## Validações Aplicadas
 
-### 1. Coerencia estrutural da base
+### 1. Coerência Estrutural da Base
 
 O projeto assume que o CSV oficial:
 
-- possui `id_cliente` unico
-- traz 1000 registros validos
-- mantem consistencia entre `limite_credito`, `limite_consumido` e `limite_disponivel`
-- mantem coerencia entre `limite_consumido` e `percentual_utilizacao_limite`
+- possui `id_cliente` único
+- traz 1.000 registros válidos
+- mantém consistência entre `limite_credito`, `limite_consumido` e `limite_disponivel`
+- mantém coerência entre `limite_consumido` e `percentual_utilizacao_limite`
 
 Na camada de regras, o projeto recalcula:
 
 - `limite_disponivel`
 - `percentual_utilizacao_limite`
 
-e expoe os deltas para auditoria:
+e expõe os deltas para auditoria:
 
 - `delta_limite_disponivel`
 - `delta_percentual_utilizacao_limite`
 
-### 2. Separacao entre sinal nativo e score do projeto
+### 2. Separação entre Sinal Nativo e Score do Projeto
 
-As colunas abaixo nao sao tratadas como output final automatico:
+As colunas abaixo não são tratadas como saída final automática:
 
 - `score_relacionamento`
 - `potencial_upgrade_flag`
@@ -34,61 +34,61 @@ Elas entram apenas como:
 
 - sinal auxiliar
 - benchmark
-- fator de reforco em regra de negocio
+- fator de reforço em regra de negócio
 
-### 3. Precedencia de segmentos
+### 3. Precedência de Segmentos
 
-Foi definida uma ordem explicita para evitar sobreposicoes incoerentes:
+Foi definida uma ordem explícita para evitar sobreposições incoerentes:
 
 - risco vem antes de oportunidade
-- premium subutilizado vem antes de grupos genericos
-- upgrade vem antes de alto potencial
+- cliente premium subutilizado vem antes de grupos genéricos
+- potencial de upgrade vem antes de alto potencial
 
-### 4. Benchmark entre segmento final e segmento base
+### 4. Benchmark entre Segmento Final e Segmento Base
 
 O projeto cria `vw_benchmark_segmentacao` para medir:
 
-- total por combinacao de segmento final e segmento base
-- percentual de coerencia por par
+- total por combinação de segmento final e segmento base
+- percentual de coerência por combinação
 - alinhamento geral do motor com o benchmark da base
 
-## Assuncoes de negocio
+## Assunções de Negócio
 
-### 1. `segmento_base_simulado` nao e verdade final
+### 1. `segmento_base_simulado` não é verdade final
 
-Esse campo ajuda a calibrar o projeto, mas nao substitui a logica proprietaria. O repositorio trata esse segmento como benchmark de plausibilidade.
+Esse campo ajuda a calibrar o projeto, mas não substitui a lógica proprietária. O repositório trata esse segmento como benchmark de plausibilidade.
 
-### 2. `score_relacionamento` da base ja carrega modelagem anterior
+### 2. `score_relacionamento` da base já carrega modelagem anterior
 
-Por isso ele nao e reutilizado como score final. Ele entra apenas como componente parcial do eixo de relacionamento.
+Por isso, ele não é reutilizado como score final. Entra apenas como componente parcial do eixo de relacionamento.
 
-### 3. `potencial_upgrade_flag` e uma sugestao, nao uma decisao
+### 3. `potencial_upgrade_flag` é uma sugestão, e não uma decisão
 
-Upgrade so e considerado quando a flag auxiliar tambem encontra suporte em:
+O potencial de upgrade só é considerado quando a flag auxiliar também encontra suporte em:
 
 - categoria atual
-- valor e frequencia
-- recencia
+- valor e frequência
+- recência
 - risco controlado
 
-### 4. `risco_evasao_sinal` deve ser lido em conjunto com comportamento
+### 4. `risco_evasao_sinal` deve ser lido em conjunto com o comportamento
 
-Risco alto sem deterioracao recente pode ser apenas um sinal exagerado da base. Da mesma forma, risco medio com muitos dias sem transacao e inatividade elevada nao deve ser subestimado.
+Risco alto sem deterioração recente pode ser apenas um sinal exagerado da base. Da mesma forma, risco médio com muitos dias sem transação e inatividade elevada não deve ser subestimado.
 
-### 5. Premium subutilizado nao significa cliente de alto valor
+### 5. Cliente premium subutilizado não significa cliente de alto valor
 
-Na base oficial, esse grupo aparece mais como conta premium ociosa do que como cliente rentavel. Por isso o projeto trata esse segmento como oportunidade de ativacao, nao como elite de carteira.
+Na base oficial, esse grupo aparece mais como conta premium ociosa do que como cliente rentável. Por isso, o projeto trata esse segmento como oportunidade de ativação, e não como elite da carteira.
 
-## Limites do projeto
+## Limites do Projeto
 
-- a base e sintetica, mesmo com desenho plausivel
-- nao ha serie temporal mensal para medir tendencia de queda ou recuperacao
-- nao existe resposta historica a campanhas para validar uplift comercial
-- a calibragem usa thresholds interpretaveis, nao um modelo estatistico supervisionado
+- a base é sintética, mesmo com desenho plausível
+- não há série temporal mensal para medir tendência de queda ou recuperação
+- não existe resposta histórica a campanhas para validar uplift comercial
+- a calibragem usa limiares interpretáveis, e não um modelo estatístico supervisionado
 
-## Pontos de atencao para evolucao
+## Pontos de Atenção para Evolução
 
-- adicionar historico mensal para score de tendencia
-- medir resposta por segmento a acoes simuladas
-- testar thresholds por percentis em vez de buckets fixos
-- materializar as views finais em uma camada mart caso o projeto cresca
+- adicionar histórico mensal para score de tendência
+- medir resposta por segmento a ações simuladas
+- testar limiares por percentis, em vez de buckets fixos
+- materializar as views finais em uma camada mart caso o projeto cresça

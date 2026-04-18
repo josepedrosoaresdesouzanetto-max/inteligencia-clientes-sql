@@ -11,7 +11,7 @@ SELECT
     ROUND(AVG(dias_desde_ultima_transacao), 2) AS media_dias_desde_ultima_transacao
 FROM clientes;
 
--- 2. Distribuicao por categoria de cartao.
+-- 2. Distribuição por categoria de cartão.
 SELECT
     categoria_cartao,
     COUNT(*) AS total_clientes,
@@ -23,7 +23,7 @@ FROM clientes
 GROUP BY categoria_cartao
 ORDER BY valor_total_12m DESC;
 
--- 3. Distribuicao regional da carteira.
+-- 3. Distribuição regional da carteira.
 SELECT
     regiao,
     COUNT(*) AS total_clientes,
@@ -44,7 +44,7 @@ FROM clientes
 GROUP BY risco_evasao_sinal, segmento_base_simulado
 ORDER BY risco_evasao_sinal, total_clientes DESC;
 
--- 5. Maiores clientes por valor, com contexto de recencia e risco.
+-- 5. Maiores clientes por valor, com contexto de recência e risco.
 SELECT
     id_cliente,
     nome_cliente,
@@ -60,7 +60,7 @@ FROM clientes
 ORDER BY valor_transacoes_12m DESC, qtd_transacoes_12m DESC
 LIMIT 15;
 
--- 6. Contas com alto limite e baixa utilizacao.
+-- 6. Contas com alto limite e baixa utilização.
 SELECT
     id_cliente,
     nome_cliente,

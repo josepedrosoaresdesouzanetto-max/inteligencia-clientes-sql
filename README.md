@@ -1,55 +1,126 @@
-# Inteligência de Clientes em SQL
+# Inteligência de Clientes com SQL
 
-Projeto autoral de analytics engineering voltado à priorização comercial, à segmentação estratégica e à leitura de risco da carteira de clientes.
+Case de análise de carteira que transforma uma base sintética de 1.000 clientes em scores auditáveis, segmentos exclusivos e filas de ação para retenção, relacionamento e oportunidade comercial.
 
-O repositório foi refatorado para usar como ativo central a base oficial `dados/base_inteligencia_clientes_empresarial_1000.csv`, com 1.000 clientes e sinais analíticos suficientes para sustentar um motor de score auditável, comparável e útil para o negócio.
+## Visão geral
 
-## Problema de Negócio
+O projeto organiza um fluxo analítico completo: carga do CSV em SQLite, validação da base, criação de métricas derivadas, aplicação de regras de negócio e disponibilização de views para consulta. A execução é automatizada em Python e não depende de bibliotecas externas.
 
-Times comerciais e de CRM raramente precisam de um único ranking de clientes. Na prática, precisam distinguir:
+O foco não é prever comportamento futuro. O objetivo é demonstrar como traduzir sinais de uma base em critérios de priorização claros, reproduzíveis e sujeitos a revisão.
 
-- quem sustenta valor recorrente e merece gestão dedicada
-- quem está esfriando e exige ação de retenção
-- quem tem espaço real para upgrade ou ativação
-- onde a carteira concentra oportunidade por região, canal e categoria
+## Problema
 
-Este projeto trata esse problema com SQL legível, regras explícitas e segmentação com precedência definida.
+Uma equipe comercial precisa distinguir clientes que pedem ações diferentes:
 
-## Base Oficial
+- retenção por risco de evasão;
+- ativação de clientes premium com baixo uso;
+- upgrade de produto quando há sinais compatíveis;
+- gestão dedicada de clientes com alto valor e relacionamento forte;
+- manutenção dos demais clientes da carteira.
 
-O projeto usa exclusivamente:
+Um ranking único esconderia essas diferenças. O projeto separa o problema em três eixos — relacionamento, risco e oportunidade — e aplica uma ordem de precedência para produzir um segmento final por cliente.
 
-- `dados/base_inteligencia_clientes_empresarial_1000.csv`
+## Objetivos da análise
 
-A base antiga `clientes.csv` foi removida do fluxo principal. Toda a modelagem, a documentação e as consultas agora assumem a estrutura e o vocabulário da base oficial, incluindo colunas como:
+- Validar a coerência estrutural da base antes de pontuar clientes.
+- Recalcular métricas de uso do limite para auditoria dos campos de origem.
+- Construir scores explicáveis de relacionamento, risco de evasão e oportunidade.
+- Segmentar a carteira sem sobreposição entre grupos de ação.
+- Disponibilizar consultas para priorização comercial, retenção, upgrade e análise regional.
+- Comparar o segmento calculado com um benchmark simulado sem tratá-lo como verdade final.
 
-- `renda_mensal_estimada`
-- `cidade`
-- `regiao`
-- `canal_preferencial`
-- `dias_desde_ultima_transacao`
-- `score_relacionamento`
-- `potencial_upgrade_flag`
-- `risco_evasao_sinal`
-- `segmento_base_simulado`
+## Dataset
 
-## O Que o Projeto Entrega
+O arquivo [`dados/base_inteligencia_clientes_empresarial_1000.csv`](dados/base_inteligencia_clientes_empresarial_1000.csv) contém 1.000 registros e 29 campos cadastrais, geográficos, transacionais e de relacionamento.
 
-- tabela base coerente com o CSV oficial
-- camada semântica de regras de negócio e atributos derivados
-- score proprietário separado em relacionamento, risco e oportunidade
-- segmentação final com precedência explícita
-- views de consumo para operação comercial e benchmark analítico
-- consultas estratégicas para leitura da carteira
-- documentação técnica orientada à decisão, e não apenas à descrição do projeto
+Trata-se de uma **base sintética para demonstração**. Ela inclui nomes fictícios, sinais auxiliares e o campo `segmento_base_simulado`. O repositório não documenta uma fonte externa ou uma licença específica para o dataset; portanto, os resultados devem ser interpretados apenas no contexto deste case.
 
-## Estrutura do Repositório
+Os principais grupos de variáveis são:
+
+- perfil: idade, escolaridade, renda estimada e localização;
+- produto: categoria do cartão, limite e utilização;
+- comportamento: quantidade e valor de transações, recência e inatividade;
+- relacionamento: contatos, produtos contratados e score de origem;
+- referências: sinais de risco, potencial de upgrade e segmento-base simulado.
+
+Consulte o [dicionário de dados](docs/dicionario_de_dados.md) para a descrição dos campos.
+
+## Tecnologias
+
+- **SQL / SQLite:** modelagem, CTEs, views, regras, agregações e consultas analíticas.
+- **Python:** carga do CSV, execução dos scripts e validação do resultado.
+- **Biblioteca padrão:** `csv`, `sqlite3`, `argparse` e `pathlib`; não há dependências externas.
+
+## Metodologia
+
+1. **Tabela base:** cria o schema com restrições de integridade.
+2. **Carga:** importa o CSV oficial do projeto para SQLite.
+3. **Exploração:** verifica volume, duplicidade, nulos, faixas e distribuições.
+4. **Regras de negócio:** recalcula métricas, normaliza sinais e cria flags auditáveis.
+5. **Scores:** calcula os eixos de relacionamento, risco e oportunidade.
+6. **Segmentação:** aplica precedência explícita para gerar um único segmento final.
+7. **Consumo:** publica views e consultas orientadas a perguntas de negócio.
+
+O score geral combina:
+
+```text
+40% relacionamento + 35% oportunidade + 25% (100 - risco)
+```
+
+Os pesos e limiares são regras heurísticas documentadas, não parâmetros treinados por um modelo estatístico. A explicação completa está em [Lógica do Score](docs/logica_do_score.md).
+
+## Tratamento e validação dos dados
+
+Antes da segmentação, o fluxo verifica ou recalcula:
+
+- unicidade do identificador do cliente;
+- quantidade de registros carregados;
+- faixas de valores e percentuais;
+- `limite_disponivel = limite_credito - limite_consumido`;
+- percentual de utilização do limite;
+- distinção entre sinais nativos da base e métricas criadas no projeto.
+
+As premissas e riscos de interpretação estão documentados em [Validações e Assunções](docs/validacoes_e_assuncoes.md).
+
+## Análises realizadas
+
+As consultas respondem, entre outras, às seguintes perguntas:
+
+- Quais clientes combinam maior prioridade geral e risco controlado?
+- Quem deve entrar em uma fila de retenção?
+- Quais clientes apresentam sinais compatíveis com upgrade?
+- Onde há cartões premium com baixa utilização?
+- Quais regiões concentram clientes estratégicos ou de alto potencial?
+- Como a carteira se distribui entre os segmentos calculados?
+
+As dez perguntas e seus respectivos arquivos SQL estão em [Perguntas de Negócio](docs/perguntas_de_negocio.md).
+
+## Principais resultados
+
+Resultados reproduzidos com a base versionada no repositório:
+
+| Segmento calculado | Clientes | Prioridade média |
+| --- | ---: | ---: |
+| Cliente estratégico | 35 | 86,93 |
+| Cliente com potencial de upgrade | 127 | 81,92 |
+| Cliente de alto potencial | 89 | 78,90 |
+| Cliente estável | 432 | 63,02 |
+| Cliente premium subutilizado | 38 | 43,22 |
+| Cliente em atenção | 119 | 42,38 |
+| Cliente com risco de evasão | 160 | 28,93 |
+
+O segmento final apresentou **68,6% de coerência** com `segmento_base_simulado`. Esse número é um benchmark de alinhamento entre duas regras sobre uma base sintética; não representa acurácia preditiva nem resultado de negócio.
+
+Veja as tabelas detalhadas em [Exemplos de Saída](resultados/exemplos_de_saida.md).
+
+## Visualizações
+
+O projeto entrega resultados tabulares em SQL e Markdown. Ainda não há dashboard ou gráficos versionados; uma camada visual é um próximo passo possível, mas não é necessária para reproduzir a modelagem atual.
+
+## Estrutura do projeto
 
 ```text
 inteligencia-clientes-sql/
-|-- README.md
-|-- AGENTS.md
-|-- run_project.py
 |-- dados/
 |   `-- base_inteligencia_clientes_empresarial_1000.csv
 |-- docs/
@@ -60,129 +131,60 @@ inteligencia-clientes-sql/
 |   `-- validacoes_e_assuncoes.md
 |-- resultados/
 |   `-- exemplos_de_saida.md
-`-- sql/
-    |-- 01_criacao_tabelas.sql
-    |-- 02_carga_ou_insercao.sql
-    |-- 03_consultas_exploratorias.sql
-    |-- 04_regras_de_negocio.sql
-    |-- 05_score_e_segmentacao.sql
-    |-- 06_consultas_estrategicas.sql
-    |-- 07_views_finais.sql
-    `-- 08_relatorio_final.sql
+|-- sql/
+|   |-- 01_criacao_tabelas.sql
+|   |-- 02_carga_ou_insercao.sql
+|   |-- 03_consultas_exploratorias.sql
+|   |-- 04_regras_de_negocio.sql
+|   |-- 05_score_e_segmentacao.sql
+|   |-- 06_consultas_estrategicas.sql
+|   |-- 07_views_finais.sql
+|   `-- 08_relatorio_final.sql
+|-- .gitignore
+|-- README.md
+`-- run_project.py
 ```
 
-## Arquitetura Analítica
+## Como executar
 
-O projeto foi organizado em cinco camadas:
-
-1. Base: tabela `clientes` aderente ao schema do CSV oficial.
-2. Carga: importação do CSV oficial para SQLite.
-3. Regras de negócio: view `vw_clientes_regras_negocio` com atributos derivados, validações de coerência e flags auxiliares.
-4. Score e segmentação: view `vw_clientes_score_segmentacao` com scores proprietários, segmento final e recomendação de ação.
-5. Consumo: views finais, consultas estratégicas e relatório executivo.
-
-## Lógica Analítica
-
-O desenho evita confiar cegamente em colunas derivadas da própria base. Por isso:
-
-- `score_relacionamento` da base entra como sinal auxiliar, e não como score final do projeto
-- `potencial_upgrade_flag` entra como reforço de oportunidade, e não como classificação final automática
-- `risco_evasao_sinal` entra como fator de risco, mas não substitui recência, inatividade e queda de atividade
-- `segmento_base_simulado` é usado como benchmark de coerência, e não como rótulo definitivo
-
-Scores finais calculados:
-
-- `score_relacionamento_projeto`
-- `score_risco_evasao_projeto`
-- `score_oportunidade_comercial_projeto`
-- `score_prioridade_geral`
-
-Segmentos finais produzidos:
-
-- `Cliente estratégico`
-- `Cliente de alto potencial`
-- `Cliente estável`
-- `Cliente em atenção`
-- `Cliente com risco de evasão`
-- `Cliente premium subutilizado`
-- `Cliente com potencial de upgrade`
-
-O projeto também cria uma leitura operacional adicional de prioridade:
-
-- `Alta prioridade comercial`
-- `Média prioridade comercial`
-- `Baixa prioridade comercial`
-
-## Perguntas de Negócio Respondidas
-
-- Quais clientes têm maior score geral?
-- Quais clientes devem ser priorizados pela equipe comercial?
-- Quais clientes combinam alto valor e baixo risco?
-- Quais clientes concentram maior risco de evasão?
-- Quais clientes premium estão subutilizando o limite?
-- Quais clientes têm potencial de upgrade?
-- Quais regiões concentram mais clientes estratégicos?
-- Quais perfis combinam alto limite e baixa utilização?
-- Como a carteira se distribui por segmento final?
-- Quão coerente está a segmentação final em relação ao `segmento_base_simulado`?
-
-## Como Executar
-
-Forma mais simples:
+Pré-requisito: Python 3. O fluxo foi validado com Python 3.13 e usa somente a biblioteca padrão.
 
 ```bash
+git clone https://github.com/josepedrosoaresdesouzanetto-max/inteligencia-clientes-sql.git
+cd inteligencia-clientes-sql
 python run_project.py
 ```
 
-Esse comando:
+O comando cria `inteligencia_clientes.db`, carrega os 1.000 registros, monta as views e imprime uma validação resumida no terminal.
 
-- cria o banco local `inteligencia_clientes.db`
-- carrega `dados/base_inteligencia_clientes_empresarial_1000.csv`
-- monta as views analíticas finais
-- imprime um resumo curto de validação no terminal
-
-Se quiser gerar o banco em outro local:
+Para escolher outro destino para o banco:
 
 ```bash
 python run_project.py --db-path resultados/inteligencia_clientes.db
 ```
 
-Alternativa manual com `sqlite3` CLI:
+Depois da execução, abra o banco em qualquer cliente compatível com SQLite e utilize as consultas de `sql/06_consultas_estrategicas.sql` ou `sql/08_relatorio_final.sql`.
 
-```bash
-sqlite3 inteligencia_clientes.db ".read sql/01_criacao_tabelas.sql"
-sqlite3 inteligencia_clientes.db ".read sql/02_carga_ou_insercao.sql"
-sqlite3 inteligencia_clientes.db ".read sql/04_regras_de_negocio.sql"
-sqlite3 inteligencia_clientes.db ".read sql/05_score_e_segmentacao.sql"
-sqlite3 inteligencia_clientes.db ".read sql/07_views_finais.sql"
-sqlite3 inteligencia_clientes.db ".read sql/08_relatorio_final.sql"
-```
+## Limitações
 
-Ordem analítica do projeto:
+- A base é sintética e não representa uma carteira real.
+- Os pesos e limiares são heurísticos e exigiriam validação com especialistas e dados históricos antes de uso operacional.
+- O benchmark de 68,6% compara regras; não mede previsão de churn, uplift ou retorno financeiro.
+- Não há análise temporal de mudança de segmento, teste estatístico ou validação fora da amostra.
+- Os resultados atuais são tabulares; não há dashboard publicado.
 
-1. `sql/01_criacao_tabelas.sql`
-2. `sql/02_carga_ou_insercao.sql`
-3. `sql/03_consultas_exploratorias.sql`
-4. `sql/04_regras_de_negocio.sql`
-5. `sql/05_score_e_segmentacao.sql`
-6. `sql/06_consultas_estrategicas.sql`
-7. `sql/07_views_finais.sql`
-8. `sql/08_relatorio_final.sql`
+## Próximos passos
 
-## Diferenciais Técnicos
+- Criar testes automatizados para as validações de carga e regras críticas.
+- Parametrizar pesos e limiares para facilitar cenários comparativos.
+- Adicionar uma camada visual com indicadores e filtros de segmento, região e ação recomendada.
+- Substituir a base sintética por dados públicos adequadamente licenciados em uma evolução futura.
 
-- refatoração orientada pela base oficial, e não por um dataset pequeno de exemplo
-- score proprietário com pesos e precedência explícitos
-- uso crítico dos sinais nativos do CSV, em vez de reprodução automática dos rótulos de origem
-- comparação entre o segmento calculado e o segmento base simulado
-- queries com foco em uso por Comercial, CRM e inteligência de carteira
-- documentação que explica decisões, premissas e riscos interpretativos
-
-## Leitura Recomendada
+## Documentação técnica
 
 - [Arquitetura do Projeto](docs/arquitetura_do_projeto.md)
+- [Dicionário de Dados](docs/dicionario_de_dados.md)
 - [Lógica do Score](docs/logica_do_score.md)
 - [Perguntas de Negócio](docs/perguntas_de_negocio.md)
-- [Dicionário de Dados](docs/dicionario_de_dados.md)
 - [Validações e Assunções](docs/validacoes_e_assuncoes.md)
 - [Exemplos de Saída](resultados/exemplos_de_saida.md)
